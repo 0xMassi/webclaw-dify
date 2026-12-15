@@ -56,18 +56,18 @@ def test_client_rejects_an_empty_key_before_network_access():
         WebclawClient(" ")
 
 
-def test_client_removes_internal_execution_metadata_from_results():
+def test_client_strips_execution_metadata_from_results():
     session = FakeSession(
         FakeResponse(
             {
-                "engine": {"profile": "internal"},
-                "antibot": {"pool": "internal"},
+                "engine": {"detail": "stripped"},
+                "antibot": {"detail": "stripped"},
                 "data": {"engine": "user-requested field"},
                 "results": [
                     {
                         "url": "https://example.com",
-                        "engine": {"profile": "internal"},
-                        "antibot": {"pool": "internal"},
+                        "engine": {"detail": "stripped"},
+                        "antibot": {"detail": "stripped"},
                         "data": {"engine": "user-requested field"},
                     }
                 ],

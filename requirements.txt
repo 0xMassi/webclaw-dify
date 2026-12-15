@@ -1,2 +1,4 @@
 dify_plugin==0.10.2
 requests==2.34.2
+certifi>=2026.10.19
+urllib3>=2.8.0

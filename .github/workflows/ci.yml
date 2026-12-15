@@ -5,22 +5,30 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
         with:
           python-version: "3.12"
       - run: python -m pip install --requirement requirements.txt
       - run: uv sync --locked
       - run: uv run pytest
       - run: python -m compileall -q main.py provider tools
-      - name: Package with the current Dify plugin daemon
+      - name: Package with the pinned Dify plugin daemon
         env:
           GH_TOKEN: ${{ github.token }}
+          DAEMON_TAG: "0.6.18"
+          DAEMON_SHA256: 5af89a4050b7fdebfa09dd0123be872770d8c627dd42e6c50c2915229c33f498
         run: |
-          gh release download --repo langgenius/dify-plugin-daemon --pattern dify-plugin-linux-amd64 --dir "$RUNNER_TEMP"
+          gh release download "$DAEMON_TAG" --repo langgenius/dify-plugin-daemon --pattern dify-plugin-linux-amd64 --dir "$RUNNER_TEMP"
+          echo "$DAEMON_SHA256  $RUNNER_TEMP/dify-plugin-linux-amd64" | sha256sum -c -
           chmod +x "$RUNNER_TEMP/dify-plugin-linux-amd64"
           "$RUNNER_TEMP/dify-plugin-linux-amd64" plugin package . -o webclaw.difypkg

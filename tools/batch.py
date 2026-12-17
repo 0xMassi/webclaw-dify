@@ -30,5 +30,5 @@ class BatchTool(Tool):
         )
         result = WebclawClient(
             self.runtime.credentials.get("webclaw_api_key")
-        ).post("/v1/batch", payload)
+        ).post("/v1/scrape", payload)
         yield self.create_json_message(result)

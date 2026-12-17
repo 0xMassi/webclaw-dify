@@ -16,6 +16,7 @@ class SummarizeTool(Tool):
         payload = compact(
             {
                 "url": required_text(tool_parameters.get("url"), "URL"),
+                "formats": ["summary"],
                 "max_sentences": bounded_int(max_sentences, 5, "Maximum sentences", 1, 50)
                 if max_sentences not in (None, "")
                 else None,
@@ -24,7 +25,7 @@ class SummarizeTool(Tool):
         )
         result = WebclawClient(
             self.runtime.credentials.get("webclaw_api_key")
-        ).post("/v1/summarize", payload)
+        ).post("/v1/scrape", payload)
         summary = result.get("summary")
         if isinstance(summary, str) and summary:
             yield self.create_text_message(summary)

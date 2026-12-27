@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 40 40" fill="#111113">
-  <style>@media (prefers-color-scheme: dark) { :root { fill: #fff } }</style>
-  <path d="M0 4 9 9.2V20.75L15 24.21V12.65L20 15.54 25 12.65V24.21L31 20.75V9.2L40 4V26.5L27 34 20 30 13 34 0 26.5Z"/>
-  <path d="M10.5 5.7 20 .2 29.5 5.7 20 11.2Z" fill="#fa5a16"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#fff"/>
+  <g transform="translate(12 15)" fill="#111113">
+    <path d="M0 4 9 9.2V20.75L15 24.21V12.65L20 15.54 25 12.65V24.21L31 20.75V9.2L40 4V26.5L27 34 20 30 13 34 0 26.5Z"/>
+    <path d="M10.5 5.7 20 .2 29.5 5.7 20 11.2Z" fill="#fa5a16"/>
+  </g>
 </svg>

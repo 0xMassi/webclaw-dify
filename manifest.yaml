@@ -3,7 +3,7 @@ type: plugin
 author: 0xmassi
 name: webclaw
 repo: https://github.com/0xMassi/webclaw-dify
-contact: privacy@webclaw.io
+contact: admin@webclaw.io
 label:
   en_US: Webclaw
 description:

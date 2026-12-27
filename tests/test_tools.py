@@ -25,9 +25,13 @@ def test_all_tools_build_expected_api_requests(monkeypatch):
     def fake_post(self, path, payload):
         calls.append((path, payload))
         if path == "/v1/scrape":
+            if payload.get("formats") == ["summary"]:
+                return {"summary": "Short summary."}
+            if payload.get("formats") == ["extract"]:
+                return {"extract": {"title": "Example"}}
+            if "urls" in payload:
+                return {"results": [{"url": u, "markdown": "# Ok"} for u in payload["urls"]]}
             return {"markdown": "# Example"}
-        if path == "/v1/summarize":
-            return {"summary": "Short summary."}
         return {"ok": True}
 
     monkeypatch.setattr(WebclawClient, "post", fake_post)
@@ -86,19 +90,24 @@ def test_all_tools_build_expected_api_requests(monkeypatch):
         ),
         ("/v1/map", {"url": "https://example.com", "limit": 25}),
         (
-            "/v1/extract",
-            {"url": "https://example.com", "schema": {"type": "object"}},
-        ),
-        (
-            "/v1/summarize",
+            "/v1/scrape",
             {
                 "url": "https://example.com",
+                "formats": ["extract"],
+                "extract": {"schema": {"type": "object"}},
+            },
+        ),
+        (
+            "/v1/scrape",
+            {
+                "url": "https://example.com",
+                "formats": ["summary"],
                 "max_sentences": 3,
                 "no_cache": False,
             },
         ),
         (
-            "/v1/batch",
+            "/v1/scrape",
             {
                 "urls": ["https://a.example", "https://b.example"],
                 "formats": ["markdown"],

@@ -35,4 +35,4 @@ Privacy Policy linked above.
 
 Users control which data they submit through each tool and can remove the
 Webclaw credential from Dify at any time. Account and deletion requests can be
-sent to privacy@webclaw.io.
+sent to admin@webclaw.io.

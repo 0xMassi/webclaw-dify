@@ -20,11 +20,11 @@ class ExtractTool(Tool):
         payload = compact(
             {
                 "url": required_text(tool_parameters.get("url"), "URL"),
-                "prompt": prompt,
-                "schema": schema,
+                "formats": ["extract"],
+                "extract": compact({"prompt": prompt, "schema": schema}),
             }
         )
         result = WebclawClient(
             self.runtime.credentials.get("webclaw_api_key")
-        ).post("/v1/extract", payload)
+        ).post("/v1/scrape", payload)
         yield self.create_json_message(result)
